@@ -68,7 +68,9 @@ async function main() {
   for (const t of targets) console.log(`::add-mask::${t.url}`);
 
   const now = Math.floor(Date.now() / 60_000);
-  const due = targets.filter((t) => isDue(t, now));
+  // Execução manual (Actions → Run workflow): chama todos, para testar.
+  const force = process.env.TICK_FORCE === 'true';
+  const due = force ? targets : targets.filter((t) => isDue(t, now));
   if (due.length === 0) {
     console.log('nada na vez');
     return;

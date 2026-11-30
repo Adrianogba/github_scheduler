@@ -27,3 +27,4 @@ jobs:
       - run: node tick.mjs
         env:
           TICK_TARGETS: ${{ secrets.TICK_TARGETS }}
+          TICK_FORCE: ${{ github.event_name == 'workflow_dispatch' }}
